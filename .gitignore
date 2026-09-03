@@ -234,3 +234,7 @@ rstar-xccd/candidate_code.py
 *.sh
 history.txt
 .claude/
+
+# Paper sources and archive
+/SCB_Small_Capable_Beasts/
+/SCB_Small_Capable_Beasts.zip
