@@ -8,7 +8,7 @@ sys.path.insert(0, "../../rStar-XCCD-paper-minimal/rstar-xccd/reproducibility/pa
 import summarize_baselines as S
 import scoring as X
 D, E = "eval_data/paper_prompt_replication", "eval_data/e16a"
-NAME = re.compile(r"\.jsonl\.(?P<model>.+?)\.(?P<prompt>sp1|sp2)\.(?P<variant>think|nothink)(?:\.s(?P<seed>\d+))?\.(?P<ts>\d{14})\.jsonl$")
+NAME = re.compile(r"\.jsonl\.(?P<model>.+?)\.(?P<prompt>task|sp1|sp2)\.(?P<variant>think|nothink)(?:\.s(?P<seed>\d+))?\.(?P<ts>\d{14})\.jsonl$")
 for set_name, stem in (("CodeNet Java", "hardeval_python_java_codenet"), ("CodeNet Rust", "hardeval_python_rust_codenet"), ("PolyHuman Java", "polyhuman_python_java")):
     meta = {int(m["index"]): m for m in map(json.loads, open(f"{E}/{stem}_meta.jsonl"))}
     hard = [i for i in meta if meta[i]["kind"] in ("clone", "hn_output")]

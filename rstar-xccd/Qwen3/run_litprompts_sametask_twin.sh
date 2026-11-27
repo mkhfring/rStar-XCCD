@@ -26,7 +26,7 @@ START=$(date +%s)
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 for S in ${SETS:-hardeval polyhuman}; do
   case "$S" in
-    hard|hardeval) python pure_inference/run_clccd_paper_prompts.py --split "$S" "$@" ;;
+    test|hard|hardeval) python pure_inference/run_clccd_paper_prompts.py --split "$S" "$@" ;;
     polyhuman)     python pure_inference/run_clccd_paper_prompts.py --datasets java --datafile 'eval_data/e16a/polyhuman_python_{L}.jsonl' "$@" ;;
     *) echo "unknown set $S"; exit 2 ;;
   esac

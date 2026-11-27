@@ -77,6 +77,8 @@ PROMPTS = {
     "reas": "Provide a detailed reasoning process for detecting code clones in the following two code snippets, regardless of the programming language. Based on your analysis, respond with 'yes' if the code snippets are clones or 'no' if they are not.",
     "inte": "Analyze the following two code snippets to assess their similarity and determine if they are code clones, regardless of the programming language. Provide a similarity score between 0 and 10, where a higher score indicates more similarity. Additionally, presents a detailed reasoning process for detecting code clones. Conclude by 'yes' if they are clones or 'no' otherwise.",
     "sl": "Analyze the following two code snippets for code clone detection, regardless of the programming language. You should first report which lines of code are more similar. Then based on the report, please answer whether these two codes are a clone pair. The response should be 'yes' or 'no'",
+    # task-only control (27 Nov 2026): asks about the problem solved, not about behaviour or correctness
+    "task": "Determine whether the following two programs were written to solve the same programming problem, regardless of the programming language and of whether either program is correct. Respond with 'yes' if they were written for the same problem or 'no' if not.",
 }
 SIM_ONLY = {"sim"}  # prompts whose output is a 0-10 score, not yes/no
 SYSTEM_MSG = "You are an expert in code clone detection"

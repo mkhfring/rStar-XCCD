@@ -18,3 +18,4 @@
 2026-11-26T23:02:04-05:00	q3-4b-polyhuman-ext-it8v3-s2	10762475 10762478	run_scb_search_twin.sh eval_data/e16a/polyhuman_python_java.jsonl config/qwen3_4b_stepb_ext_java_it8_v3_seed2_1gpu.yaml polyhuman-ext-it8v3-s2
 2026-11-26T23:02:07-05:00	q3-4b-hard-locked-ext-it8v3-rust-s2	10762483 10762491	run_scb_search_twin.sh eval_data/e16a/hardeval_python_rust_codenet.jsonl config/qwen3_4b_stepb_ext_rust_it8_v3_seed2_1gpu.yaml hard-locked-ext-it8v3-s2
 2026-11-26T23:02:18-05:00	q3-4b-hard-locked-ext-it8v3-rust-s3	10762494 10762498	run_scb_search_twin.sh eval_data/e16a/hardeval_python_rust_codenet.jsonl config/qwen3_4b_stepb_ext_rust_it8_v3_seed3_1gpu.yaml hard-locked-ext-it8v3-s3
+2026-11-27T00:50:54-05:00	q3-4b-hard-locked-ext-it8v3-rust-s2retry	(see squeue)	retry of 39 pairs that failed with a Pool error in run 2

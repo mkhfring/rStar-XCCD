@@ -1,0 +1,80 @@
+
+######## CodeNet Java: 150 clones, 150 same-task negatives
+1. operating points: predict clone if the share of clone votes is at least t (pairs without a vote count as errors)
+   Harness configuration (leaf votes) (median votes per pair 6)
+      t any vote  clone recall 0.720  negatives labelled clone 0.260  BA 0.730
+      t >= 25%    clone recall 0.660  negatives labelled clone 0.207  BA 0.727
+      t >= 50%    clone recall 0.513  negatives labelled clone 0.153  BA 0.680
+      t > 50%     clone recall 0.440  negatives labelled clone 0.100  BA 0.670
+      t >= 75%    clone recall 0.340  negatives labelled clone 0.060  BA 0.640
+      t all votes clone recall 0.193  negatives labelled clone 0.020  BA 0.587
+   Qwen3-4B thinking, 8 samples (median votes per pair 8)
+      t any vote  clone recall 0.960  negatives labelled clone 0.867  BA 0.547
+      t >= 25%    clone recall 0.927  negatives labelled clone 0.827  BA 0.550
+      t >= 50%    clone recall 0.880  negatives labelled clone 0.713  BA 0.583
+      t > 50%     clone recall 0.873  negatives labelled clone 0.660  BA 0.607
+      t >= 75%    clone recall 0.827  negatives labelled clone 0.607  BA 0.610
+      t all votes clone recall 0.693  negatives labelled clone 0.427  BA 0.633
+2. same-task negatives not rejected, by diff_type: Harness configuration | Qwen3-4B thinking | Qwen3-14B thinking | phi-4 | SCB Python-only
+   wrong_values     n  95  0.263  0.653  0.495  0.758  0.842
+   other            n  37  0.243  0.676  0.595  0.784  0.784
+   missing_output   n  12  0.333  0.833  0.417  0.750  0.833
+   extra_output     n   4  0.000  0.500  0.750  1.000  0.750
+   case_only        n   2  0.500  1.000  1.000  0.500  1.000
+3. agreement over 11 systems: negatives not rejected by k systems: k=0: 4, k=1: 7, k=2: 6, k=3: 8, k=4: 12, k=5: 10, k=6: 15, k=7: 21, k=8: 16, k=9: 20, k=10: 21, k=11: 10
+   prompted systems only (9): not rejected by all 9: 27; by at least 7: 65; rejected by all 9: 4
+   rejected by at least one of the 11 systems: 140 of 150; clones accepted by all 11: 47; by none: 0
+4. harness-off run not complete on this set (327 trees)
+
+######## CodeNet Rust: 36 clones, 36 same-task negatives
+1. operating points: predict clone if the share of clone votes is at least t (pairs without a vote count as errors)
+   Harness configuration (leaf votes) (median votes per pair 6)
+      t any vote  clone recall 0.778  negatives labelled clone 0.222  BA 0.778
+      t >= 25%    clone recall 0.722  negatives labelled clone 0.167  BA 0.778
+      t >= 50%    clone recall 0.500  negatives labelled clone 0.111  BA 0.694
+      t > 50%     clone recall 0.361  negatives labelled clone 0.056  BA 0.653
+      t >= 75%    clone recall 0.222  negatives labelled clone 0.028  BA 0.597
+      t all votes clone recall 0.083  negatives labelled clone 0.000  BA 0.542
+   Qwen3-4B thinking, 8 samples (median votes per pair 8)
+      t any vote  clone recall 0.944  negatives labelled clone 0.833  BA 0.556
+      t >= 25%    clone recall 0.917  negatives labelled clone 0.778  BA 0.569
+      t >= 50%    clone recall 0.833  negatives labelled clone 0.722  BA 0.556
+      t > 50%     clone recall 0.833  negatives labelled clone 0.667  BA 0.583
+      t >= 75%    clone recall 0.806  negatives labelled clone 0.639  BA 0.583
+      t all votes clone recall 0.611  negatives labelled clone 0.500  BA 0.556
+2. same-task negatives not rejected, by diff_type: Harness configuration | Qwen3-4B thinking | Qwen3-14B thinking | phi-4 | SCB Python-only
+   wrong_values     n  22  0.318  0.636  0.500  0.773  0.818
+   other            n  10  0.000  0.800  0.500  0.700  0.700
+   extra_output     n   2  0.500  1.000  1.000  1.000  1.000
+   missing_output   n   2  0.000  0.500  0.500  0.500  1.000
+3. agreement over 11 systems: negatives not rejected by k systems: k=0: 2, k=1: 1, k=2: 2, k=3: 1, k=4: 3, k=5: 4, k=6: 6, k=7: 4, k=8: 5, k=9: 6, k=10: 2, k=11: 0
+   prompted systems only (9): not rejected by all 9: 2; by at least 7: 12; rejected by all 9: 3
+   rejected by at least one of the 11 systems: 36 of 36; clones accepted by all 11: 8; by none: 0
+4. clone: second program compiled in the tree: harness off 36/36; frozen 36/36; labelled clone: off 22, frozen 28
+4. same-task negative: second program compiled in the tree: harness off 36/36; frozen 36/36; labelled clone: off 10, frozen 8
+
+######## PolyHuman Java: 300 clones, 300 same-task negatives
+1. operating points: predict clone if the share of clone votes is at least t (pairs without a vote count as errors)
+   Harness configuration (leaf votes) (median votes per pair 5)
+      t any vote  clone recall 0.790  negatives labelled clone 0.413  BA 0.688
+      t >= 25%    clone recall 0.760  negatives labelled clone 0.370  BA 0.695
+      t >= 50%    clone recall 0.677  negatives labelled clone 0.273  BA 0.702
+      t > 50%     clone recall 0.623  negatives labelled clone 0.247  BA 0.688
+      t >= 75%    clone recall 0.550  negatives labelled clone 0.160  BA 0.695
+      t all votes clone recall 0.380  negatives labelled clone 0.097  BA 0.642
+   Qwen3-4B thinking, 8 samples (median votes per pair 8)
+      t any vote  clone recall 0.950  negatives labelled clone 0.703  BA 0.623
+      t >= 25%    clone recall 0.900  negatives labelled clone 0.620  BA 0.640
+      t >= 50%    clone recall 0.850  negatives labelled clone 0.500  BA 0.675
+      t > 50%     clone recall 0.793  negatives labelled clone 0.440  BA 0.677
+      t >= 75%    clone recall 0.757  negatives labelled clone 0.400  BA 0.678
+      t all votes clone recall 0.593  negatives labelled clone 0.283  BA 0.655
+2. same-task negatives not rejected, by difficulty: Harness configuration | Qwen3-4B thinking | Qwen3-14B thinking | phi-4 | SCB Python-only
+   A                n 127  0.417  0.417  0.346  0.646  0.693
+   B                n  82  0.354  0.500  0.402  0.646  0.744
+   C                n  51  0.451  0.471  0.412  0.725  0.667
+   D or harder      n  40  0.475  0.475  0.350  0.625  0.550
+3. agreement over 11 systems: negatives not rejected by k systems: k=0: 13, k=1: 10, k=2: 26, k=3: 31, k=4: 30, k=5: 33, k=6: 34, k=7: 21, k=8: 31, k=9: 35, k=10: 26, k=11: 10
+   prompted systems only (9): not rejected by all 9: 22; by at least 7: 92; rejected by all 9: 14
+   rejected by at least one of the 11 systems: 290 of 300; clones accepted by all 11: 51; by none: 0
+4. harness-off run not complete on this set (98 trees)

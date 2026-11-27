@@ -49,7 +49,7 @@ TREES = [("SCB, Python-only (tested non-clone)", "pyonly", "tested", "frozen, fi
          ("Harness-run, 8 rollouts, run 2 (clone-on-disagreement)", "ext-it8v3-s2", "current", "repeat run, seed 2"),
          ("Harness-run, 8 rollouts, run 3 (clone-on-disagreement)", "ext-it8v3-s3", "current", "repeat run, seed 3")]
 REF = "Harness-run, 8 rollouts (clone-on-disagreement)"
-NAME = re.compile(r"\.jsonl\.(?P<model>.+?)\.(?P<prompt>sp1|sp2|sim|reas|inte|sl)\.(?P<variant>think|nothink)"
+NAME = re.compile(r"\.jsonl\.(?P<model>.+?)\.(?P<prompt>task|sp1|sp2|sim|reas|inte|sl)\.(?P<variant>think|nothink)"
                   r"(?:\.s(?P<seed>\d+))?(?:\.n(?P<n>\d+))?\.(?P<ts>\d{14})\.jsonl$")
 
 
