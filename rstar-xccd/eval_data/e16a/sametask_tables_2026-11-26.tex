@@ -1,0 +1,66 @@
+%%%% additional prompted systems (tab:sametask-more)
+\multirow{7}{*}{\PythonJava{}}
+ & \QwenThreeFour{} (\texttt{sp2}) & 0.560 & 0.353 [0.28, 0.43] & 0.000 & 0.603 & $+0.127$ [$+0.067$, $+0.190$] \\
+ & \QwenThreeEight{} (\texttt{sp2}, thinking) & 0.807 & 0.500 [0.42, 0.58] & 0.000 & 0.647 & $+0.083$ [$+0.027$, $+0.143$] \\
+ & Qwen3-14B (\texttt{sp2}, thinking) & 0.827 & 0.527 [0.45, 0.60] & 0.000 & 0.650 & $+0.080$ [$+0.017$, $+0.140$] \\
+ & Qwen3-32B (\texttt{sp2}, thinking) & 0.900 & 0.600 [0.52, 0.68] & 0.000 & 0.650 & $+0.080$ [$+0.023$, $+0.137$] \\
+ & \QwenCoderSeven{} (\texttt{sp2}) & 0.707 & 0.440 [0.36, 0.52] & 0.000 & 0.633 & $+0.097$ [$+0.033$, $+0.160$] \\
+ & DeepSeek-Coder-V2-Lite (\texttt{sp2}) & 0.967 & 0.813 [0.74, 0.87] & 0.027 & 0.573 & $+0.157$ [$+0.103$, $+0.210$] \\
+ & Mistral-7B-v0.3 (\texttt{sp1}) & 0.973 & 0.927 [0.87, 0.96] & 0.120 & 0.523 & $+0.207$ [$+0.160$, $+0.253$] \\
+\addlinespace
+\multirow{7}{*}{\PythonRust{}}
+ & \QwenThreeFour{} (\texttt{sp2}) & 0.528 & 0.167 [0.08, 0.32] & 0.000 & 0.681 & $+0.097$ [$-0.028$, $+0.236$] \\
+ & \QwenThreeEight{} (\texttt{sp2}, thinking) & 0.722 & 0.528 [0.37, 0.68] & 0.000 & 0.597 & $+0.181$ [$+0.069$, $+0.292$] \\
+ & Qwen3-14B (\texttt{sp2}, thinking) & 0.806 & 0.528 [0.37, 0.68] & 0.000 & 0.639 & $+0.139$ [$+0.028$, $+0.250$] \\
+ & Qwen3-32B (\texttt{sp2}, thinking) & 0.889 & 0.556 [0.40, 0.70] & 0.000 & 0.653 & $+0.125$ [$+0.014$, $+0.250$] \\
+ & \QwenCoderSeven{} (\texttt{sp2}) & 0.417 & 0.194 [0.10, 0.35] & 0.000 & 0.611 & $+0.167$ [$+0.042$, $+0.278$] \\
+ & DeepSeek-Coder-V2-Lite (\texttt{sp1}) & 0.750 & 0.722 [0.56, 0.84] & 0.111 & 0.444 & $+0.333$ [$+0.222$, $+0.458$] \\
+ & Mistral-7B-v0.3 (\texttt{sp1}) & 0.861 & 0.722 [0.56, 0.84] & 0.278 & 0.569 & $+0.208$ [$+0.111$, $+0.319$] \\
+\addlinespace
+\multirow{7}{*}{\shortstack[l]{\PythonJava{},\\external}}
+ & \QwenThreeFour{} (\texttt{sp2}) & 0.347 & 0.233 [0.19, 0.28] & 0.000 & 0.557 & $+0.132$ [$+0.087$, $+0.177$] \\
+ & \QwenThreeEight{} (\texttt{sp2}, thinking) & 0.733 & 0.403 [0.35, 0.46] & 0.000 & 0.665 & $+0.023$ [$-0.018$, $+0.062$] \\
+ & Qwen3-14B (\texttt{sp2}, thinking) & 0.790 & 0.370 [0.32, 0.43] & 0.000 & 0.708 & $-0.020$ [$-0.062$, $+0.020$] \\
+ & Qwen3-32B (\texttt{sp2}, thinking) & 0.843 & 0.493 [0.44, 0.55] & 0.000 & 0.673 & $+0.015$ [$-0.028$, $+0.057$] \\
+ & \QwenCoderSeven{} (\texttt{sp2}) & 0.537 & 0.303 [0.25, 0.36] & 0.000 & 0.617 & $+0.072$ [$+0.025$, $+0.117$] \\
+ & DeepSeek-Coder-V2-Lite (\texttt{sp2}) & 0.890 & 0.830 [0.78, 0.87] & 0.093 & 0.522 & $+0.167$ [$+0.127$, $+0.205$] \\
+ & Mistral-7B-v0.3 (\texttt{sp1}) & 0.917 & 0.880 [0.84, 0.91] & 0.087 & 0.518 & $+0.170$ [$+0.133$, $+0.207$] \\
+\addlinespace
+%%%% parser sensitivity (tab:parser-sensitivity): BA final | broad | explicit v2.1 | explicit v1, and unanswered same-task pairs under final
+\multirow{9}{*}{\PythonJava{}}
+ & \QwenThreeFour{} (\texttt{sp2}, thinking) & 0.587 & 0.587 & 0.587 & 0.587 & 0 \\
+ & phi-4 (\texttt{sp2}) & 0.593 & 0.580 & 0.570 & 0.570 & 0 \\
+ & \QwenThreeFour{} (\texttt{sp2}) & 0.603 & 0.607 & 0.603 & 0.603 & 0 \\
+ & \QwenThreeEight{} (\texttt{sp2}, thinking) & 0.647 & 0.647 & 0.647 & 0.647 & 2 \\
+ & Qwen3-14B (\texttt{sp2}, thinking) & 0.650 & 0.650 & 0.650 & 0.650 & 2 \\
+ & Qwen3-32B (\texttt{sp2}, thinking) & 0.650 & 0.650 & 0.650 & 0.647 & 1 \\
+ & \QwenCoderSeven{} (\texttt{sp2}) & 0.633 & 0.633 & 0.633 & 0.633 & 0 \\
+ & DeepSeek-Coder-V2-Lite (\texttt{sp2}) & 0.573 & 0.567 & 0.380 & 0.380 & 2 \\
+ & Mistral-7B-v0.3 (\texttt{sp1}) & 0.523 & 0.517 & 0.497 & 0.497 & 0 \\
+\addlinespace
+\multirow{9}{*}{\PythonRust{}}
+ & \QwenThreeFour{} (\texttt{sp2}, thinking) & 0.569 & 0.569 & 0.569 & 0.569 & 0 \\
+ & phi-4 (\texttt{sp2}) & 0.597 & 0.542 & 0.542 & 0.542 & 0 \\
+ & \QwenThreeFour{} (\texttt{sp2}) & 0.681 & 0.681 & 0.681 & 0.681 & 0 \\
+ & \QwenThreeEight{} (\texttt{sp2}, thinking) & 0.597 & 0.597 & 0.597 & 0.597 & 0 \\
+ & Qwen3-14B (\texttt{sp2}, thinking) & 0.639 & 0.639 & 0.639 & 0.639 & 0 \\
+ & Qwen3-32B (\texttt{sp2}, thinking) & 0.653 & 0.653 & 0.653 & 0.653 & 1 \\
+ & \QwenCoderSeven{} (\texttt{sp2}) & 0.611 & 0.611 & 0.611 & 0.611 & 0 \\
+ & DeepSeek-Coder-V2-Lite (\texttt{sp1}) & 0.444 & 0.486 & 0.431 & 0.431 & 9 \\
+ & Mistral-7B-v0.3 (\texttt{sp1}) & 0.569 & 0.556 & 0.444 & 0.444 & 0 \\
+\addlinespace
+\multirow{9}{*}{\shortstack[l]{\PythonJava{},\\external}}
+ & \QwenThreeFour{} (\texttt{sp2}, thinking) & 0.673 & 0.673 & 0.673 & 0.673 & 4 \\
+ & phi-4 (\texttt{sp2}) & 0.615 & 0.612 & 0.583 & 0.583 & 0 \\
+ & \QwenThreeFour{} (\texttt{sp2}) & 0.557 & 0.553 & 0.557 & 0.557 & 0 \\
+ & \QwenThreeEight{} (\texttt{sp2}, thinking) & 0.665 & 0.665 & 0.665 & 0.665 & 3 \\
+ & Qwen3-14B (\texttt{sp2}, thinking) & 0.708 & 0.708 & 0.708 & 0.708 & 3 \\
+ & Qwen3-32B (\texttt{sp2}, thinking) & 0.673 & 0.672 & 0.673 & 0.667 & 2 \\
+ & \QwenCoderSeven{} (\texttt{sp2}) & 0.617 & 0.617 & 0.617 & 0.617 & 0 \\
+ & DeepSeek-Coder-V2-Lite (\texttt{sp2}) & 0.522 & 0.528 & 0.310 & 0.308 & 13 \\
+ & Mistral-7B-v0.3 (\texttt{sp1}) & 0.518 & 0.512 & 0.485 & 0.485 & 0 \\
+\addlinespace
+%%%% PolyHuman strata (tab:strata): share of same-task negatives not rejected (unanswered = error), 5,000 problem resamples
+Public example & 99 & 0.192 [0.121, 0.273] & 0.455 [0.354, 0.556] & 0.394 [0.303, 0.495] & 0.646 [0.556, 0.737] & 0.697 [0.606, 0.788] \\
+Private test only & 201 & 0.522 [0.453, 0.592] & 0.458 [0.388, 0.527] & 0.363 [0.299, 0.428] & 0.662 [0.597, 0.726] & 0.677 [0.612, 0.741] \\
+systems: ['Harness configuration', 'Qwen3-4B thinking', 'Qwen3-14B thinking', 'phi-4', 'SCB Python-only'] | negatives with other source: 0

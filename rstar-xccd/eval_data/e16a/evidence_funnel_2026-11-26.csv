@@ -1,0 +1,10 @@
+set,kind,n,with_replay,with_completed_comparison,with_different,labelled_clone,replay_events,events_same,events_different,events_both_failed,events_inconclusive,n_none,clone_share_none,n_same_only,clone_share_same_only,n_different,clone_share_different
+CodeNet Java,clone,150,146,111,28,108,1509,770,93,453,193,39,0.3333,83,0.8916,28,0.75
+CodeNet Java,same-task negative,150,146,110,84,39,1427,201,515,411,300,40,0.15,26,0.7692,84,0.1548
+CodeNet Java,different-task negative,75,47,11,8,0,261,11,21,92,137,64,0.0,3,0.0,8,0.0
+CodeNet Rust,clone,36,36,29,6,28,705,343,9,185,168,7,0.0,23,1.0,6,0.8333
+CodeNet Rust,same-task negative,36,36,30,24,8,508,103,165,120,120,6,0.0,6,0.6667,24,0.1667
+CodeNet Rust,different-task negative,18,15,2,2,0,193,0,2,106,85,16,0.0,0,,2,0.0
+PolyHuman Java,clone,300,296,258,45,237,3932,2904,199,433,396,42,0.0476,213,0.9718,45,0.6222
+PolyHuman Java,same-task negative,300,279,244,159,124,3593,1617,1072,426,478,56,0.0179,85,0.8941,159,0.2956
+PolyHuman Java,different-task negative,150,77,34,34,0,441,9,140,35,257,116,0.0,0,,34,0.0
