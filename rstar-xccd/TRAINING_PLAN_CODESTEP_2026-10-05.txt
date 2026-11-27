@@ -1,0 +1,267 @@
+================================================================================
+ Training plan: CODE-STEP Qwen3-4B, from rejection-sampling fine-tuning (RFT) to GRPO
+ Written 2026-10-05 (user request). Status: DECISIONS D1-D5 TAKEN (section 9); Phase 0 approved.
+ Scope: FOLLOW-UP PAPER, as recommended (the current paper = SCB + benchmark finding + extension).
+ Supersedes TRAINING_PLAN_2026-09-30.txt steps 3-4. That plan trained the dual-exec arm;
+ this one trains code-step. Its data lessons and protocol rules still apply.
+ Companion files: SESSION_STATUS_2026-09-26.txt (RESUME HERE),
+ ../../rStar-XCCD-codestep (worktree, branch codestep-prompt: code-step harness + prompts).
+================================================================================
+
+0. GOAL, CLAIM, GROUND RULES
+--------------------------------------------------------------------------------
+Goal: a Qwen3-4B policy that runs both programs step by step and
+  (a) keeps SCB-level clone recall on CLCCD (SCB F1 java .969 / rust .917), and
+  (b) catches same-task bugs (higher balanced accuracy, BA, than the frozen extension and
+      base code-step on the locked hard sets and PolyHuman).
+Starting point (base code-step, no training):
+  CLCCD held-out F1 java .910 / rust .806
+  dev hard pilot BA java .784 / rust .835 (optimistic: v3 was tuned on that set)
+  Main error = recall: true clones called non-clone because of invalid model-made inputs,
+  repeated identical retries, or Code 2 failing to build (rust 31% of paths).
+
+RULES (each comes from an earlier failure; see memory files):
+  R1 Train only behaviour the harness can verify. Every output in a training trajectory is
+     a real harness observation (E16a failed because traces showed outputs "traced by hand").
+  R2 Never train, filter or choose anything on the LOCKED/test sets: CLCCD test
+     (including the code-step pilot/pilot2 samples, which are CLCCD test indices), hardeval
+     java/rust, PolyHuman. They are used once, in Phase 5.
+  R3 Dev sets for every choice: dev_python_{L}_codenet.jsonl (CLCCD-style, 300/lang) and
+     hard_python_{L}_codenet.jsonl (250-pair hard pilot, already used to tune v3 -> dev only).
+  R4 SFT checks before any real run: special tokens tokenized as in inference (bug: identical
+     embeddings for <code> etc.), model_max_length >= 8192 (bug: targets truncated at 2048),
+     no example fully masked.
+  R5 New branch names for every run; twin-guard GPU submissions. A resume continues only on
+     the SAME account as the partial file.
+  R6 Method evidence from Qwen3-4B only. Baselines = literature prompts
+     (Qwen3-4B-think sp2, phi-4 sp2) + SCB + extension + base code-step.
+  R7 Self-generated data first. Claude-written/edited traces only as a small set (approved scope;
+     user 2026-10-05), provenance-tagged and disclosed as distillation.
+
+1. DATA
+--------------------------------------------------------------------------------
+1.1 Evaluation (LOCKED, Phase 5 only): CLCCD test java 1800 / rust 1200;
+    hardeval_python_{java,rust}_codenet.jsonl (375 / 90); polyhuman_python_java.jsonl (750).
+1.2 Dev: see R3. Plus a TRAIN-DEV split carved out of the training pool (problem-disjoint,
+    ~300 pairs/lang) for early stopping and GRPO monitoring, so the R3 sets are not
+    consulted every few steps.
+1.3 Training pool, problem-disjoint from everything in 1.1/1.2:
+  * CodeNet (existing): train_python_java_codenet.jsonl 3,620 pairs and
+    train_python_rust_codenet.jsonl 1,664 pairs (CLCCD-style); pool_java_train.jsonl
+    (427 problems, ~450 same-task bug pairs); pool_rust_train.jsonl (131 problems, rust bottleneck).
+  * CodeContests train (CC BY 4.0, eval_data/external/code_contests, 13,328 problems):
+    7,693 problems have an accepted PY3, an accepted JAVA and an incorrect JAVA solution.
+    No Rust -> Rust is trained on CodeNet only (small) and also reported as transfer.
+  * Exclusions: every PolyHuman problem (Codeforces contest id + index AND description
+    near-duplicates, MinHash >= 0.8); every CodeContests problem from AtCoder/AOJ that matches
+    a CodeNet problem in 1.1/1.2 (title + description match); E16a trace problems.
+1.4 Pair construction (generalise eval_data/e16a/build_polyhuman_set.py -> build_codestep_pool.py):
+  * Code 1 = accepted Python, verified on the public + private tests.
+  * clone      = accepted Java, verified the same way.
+  * same-task  = incorrect Java that compiles, runs within limits and PRINTS a different answer
+    (hn_output) on >= 1 official test. Exclude timeouts/crashes only, float-tolerance problems,
+    and multi-answer problems (two accepted solutions disagree on a test).
+  * cross      = accepted Java from a different problem (20% of the pool).
+  * Mix: 40% clone / 40% same-task / 20% cross; <= 3 pairs per problem; length <= 3,000 chars
+    per program (as CLCCD); difficulty stratified.
+  * Size: ~12k java pairs (CodeContests + CodeNet), all usable rust (~2k).
+  * Manifest with sha256 + problem lists, read-only once built.
+1.5 INPUT-VALIDITY ORACLE (rewards and filters only; never shown to the model):
+  valid(problem, input) := >= 2 independent accepted reference solutions (NOT Code 1 or
+  Code 2) finish within the time limit, exit 0, and print the same output (whitespace-
+  normalised). CodeNet: other Accepted submissions; CodeContests: `solutions`.
+  Reason: Code 1 alone is not a validity check (pair 98, CF 146B: the correct Code 1 loops
+  forever on inputs where b is not lucky).
+  Cache verdicts per (problem, input-hash).
+
+2. PHASE 0 -- HARNESS AND INFRASTRUCTURE (mostly CPU; ~1-1.5 weeks). Gate G0 at the end.
+--------------------------------------------------------------------------------
+  0.1 Per-child timeout. Today all children of a tree step + auto runs share one 60 s budget
+      (solver.py:140) and a timeout DISCARDS the whole step, which is then retried (pair 98:
+      ~2 h lost). Fix: a timeout per child; keep the children that finished; a timed-out
+      child gets the observation "TIMEOUT" and the step continues. Unit test with a
+      looping program.
+  0.2 Rust crates: list the crates `use`d by the 88 crate clones (clccd_crate_split.py),
+      vendor the common ones (proconio, itertools, num, ...) into an offline cargo
+      registry, and build Code 2 against it. Target: Code-2-unbuilt paths 31% -> < 10%.
+  0.3 Validity oracle (1.5) + caching; CPU job; unit tests on CF 146B and 5 other problems.
+  0.4 Trajectory serialisation: a leaf path -> multi-turn chat
+        [system/instructions][user: question][assistant: step 1 code][tool: observation] ...
+        [assistant: final answer].
+      Loss on assistant turns only (observations masked).
+      ROUND-TRIP TEST: the serialised prefix of every step must tokenize exactly as the
+      prompt the inference harness builds. Assert on 100 random paths.
+  0.5 train_SFT.py fixes (R4) + checks:
+        (a) no new special tokens, or new tokens initialised to the mean embedding, and
+            asserted distinct;
+        (b) --model_max_length 8192, and the run fails if > 1% of examples are cut;
+        (c) the run fails if any example is fully masked;
+        (d) lr=0 smoke run: outputs identical to base Qwen3-4B on 20 dev pairs;
+        (e) a 1-epoch run on 200 trajectories must lower train loss and keep valid format
+            on 20 dev pairs.
+      Full fine-tune, bf16, 4xA100-40GB, FSDP (accelerate; DeepSpeed is not installed).
+  0.6 RL framework spike (2 days, its own venv `venv-rl`; do not touch venv-qwen3):
+        option A: verl with multi-turn tool rollouts (vLLM backend).
+        option B: TRL >= 0.14 GRPOTrainer (installed TRL 0.9.6 has no GRPO) + a custom
+                  multi-turn rollout function.
+        option C (fallback, no framework): our own loop:
+                  vLLM rollouts with the existing code-step harness -> rewards ->
+                  GRPO loss in PyTorch/FSDP -> save -> reload weights into vLLM.
+                  Slower, but uses only tested components.
+      Pick the first that runs a 10-step toy GRPO on 1 node with tool calls. Check what the
+      cluster wheels and offline install allow; versions must be verified, not assumed.
+  0.7 Baseline re-measure on DEV ONLY with the fixed harness (0.1, 0.2): base code-step
+      (java v3 / rust v2) on dev_python_{L}_codenet + hard pilot. ~8 GPU-h.
+      This is the M0 reference for every later gate.
+  G0: round-trip test passes; SFT smoke tests (d)(e) pass; RL option chosen; M0 dev numbers
+      recorded; pool manifest locked.
+
+3. PHASE 1 -- REJECTION-SAMPLING FINE-TUNING, rounds r = 1..3 (rStar-Math style)
+--------------------------------------------------------------------------------
+3.1 Sampling with policy M_{r-1} (M0 = base Qwen3-4B + v3/v2 few-shot prompt;
+    M_r>=1 = fine-tuned model + short zero-shot instruction prompt, no few-shot examples).
+    MCTS code-step, sampling on (temperature 0.8, top_p 0.95), 8 rollouts,
+    n_generate_sample 2 -> about 8-16 leaves per pair.
+    Pairs per round: ~4k java + all rust (r=1); later rounds add the pairs left unsolved.
+    Cost: about 35 s/pair/GPU (full CLCCD runs: java 39 s, rust 31 s) -> ~40-50 GPU-h per
+    round, run as a job array of 1-GPU shards (twin guard per shard, one account per shard
+    for resumes).
+3.2 Verifier (programmatic, from harness logs + oracle). Keep a leaf path only if ALL hold:
+  * final label == gold, and the label printed by the last step == the answer;
+  * >= 1 run_both call; no hollow step (code without a run, import-only); no step that is
+    only a Python error (errors fixed by a retry are allowed);
+  * same-task or cross non-clone: >= 1 run_both observation where the outputs DIFFER on an
+    input that is valid() for Code 1's problem, and the verdict cites that input;
+  * clone: Code 2 built, and >= 2 distinct valid() inputs gave the SAME output. One must
+    be non-trivial (not the shortest sample) if the problem has a public test.
+  * Code 2 unbuilt: drop in r=1 (do not teach "decide by reading"); revisit in r=2 if
+    rust needs it.
+3.3 Selection:
+  * per pair keep <= 2 paths (the shortest, plus one with different inputs);
+  * per problem <= 4 paths; balance 40/40/20 by class;
+  * pass rate p(pair) = verified leaves / leaves -> difficulty; up-weight 0 < p < 0.5
+    (x2); pairs with p = 0 carry over to the next round;
+  * report the yield per class (if same-task yield < 15%, consider the R7 cold start).
+3.4 SFT: always fine-tune from BASE Qwen3-4B on the accumulated data of rounds 1..r
+    (rStar-Math practice; avoids drift):
+      lr 1e-5 cosine, warmup 3%, 2 epochs, global batch 64, max len 8192, thinking off
+      (as at inference).
+    Expected data size: r=1 ~6-10k paths. ~2-4 h on 4xA100.
+3.5 Dev evaluation of M_r with its inference prompt (zero-shot instructions):
+      CLCCD-style dev F1 + hard pilot BA; rules majority / current / consistent;
+      the rule is chosen on dev.
+    Also log: invalid-input rate, run_both calls per path, Code-2-unbuilt rate, tokens per pair.
+    GATE G1(r): accept M_r if dev hard BA >= M_{r-1} + 0.02 OR CLCCD-style F1 >= M_{r-1} + 0.01,
+    AND neither drops by more than 0.01. Stop when a round fails G1 or after r = 3.
+    M_RFT = the last accepted round.
+3.6 Cost per round ~45-55 GPU-h (sampling) + ~3 GPU-h (SFT x 4 GPUs) + ~8 GPU-h (dev).
+
+4. PHASE 2 -- GRPO FROM M_RFT
+--------------------------------------------------------------------------------
+4.1 Episode = ONE trajectory (no MCTS during training): the model writes a step, the harness
+    runs it, the observation is appended, ... until an answer, max 8 steps, or 6k generated
+    tokens. Group size G = 8 per pair.
+4.2 Prompt set: training-pool pairs with 0.1 <= pass rate(M_RFT) <= 0.9, measured with
+    G = 8 on CPU-cheap rollouts before training. Groups that are all correct or all wrong
+    give zero advantage. Refresh the set every 50 steps. Keep 40/40/20 class balance in
+    every batch, so "tested => clone" never pays.
+4.3 Reward (computed from logs + oracle; outcome dominates):
+      R = w_c * (+1 if label correct else -1)    w_c: class weights, equal total per class
+        + 0.3  if gold non-clone, answered non-clone AND a valid distinguishing input was observed
+        - 0.3  if answered non-clone and EVERY differing input was INVALID (anti-hacking)
+        - 0.2  if a valid input showed DIFFERENT outputs but the answer is clone
+        - 0.2  if no run_both call, or a hollow test
+        R = -1 for no answer / bad format.
+    The shaping terms are small and ablated on dev (4.7).
+4.4 Algorithm: GRPO with group-normalised advantages, token-level loss on assistant tokens
+    (tool tokens masked). Clip 0.2 (clip-high 0.28 optional), KL to M_RFT beta 0.02 (try 0).
+    lr 1e-6, batch 32 pairs x 8 = 256 episodes/step, 1 PPO epoch per batch, 200-400 steps.
+    Checkpoint every 25 steps.
+4.5 Monitoring every 10 steps (train-dev, 1.2):
+      mean reward per class; answer distribution (collapse to one class = stop);
+      invalid-input rate (rising = hacking -> raise the 4.3 penalty);
+      run_both calls; response length; entropy; KL.
+    Every 50 steps: R3 dev sets.
+4.6 GATE G2: choose the checkpoint on R3 dev. Accept M_GRPO if dev hard BA > M_RFT
+    (paired bootstrap CI > 0) and CLCCD-style F1 within 0.01. Otherwise report the
+    negative result and keep M_RFT.
+4.7 Ablations on dev (cheap, same budget): outcome-only reward vs shaped; beta 0 vs 0.02.
+4.8 Cost estimate (rough; to be measured in the 0.6 spike):
+    256 episodes x ~1.5k tokens -> about 5-10 min per step on 4 GPUs, including the
+    update and weight reload -> 300 steps ~ 25-50 h x 4 GPUs = 100-200 GPU-h.
+
+5. PHASE 3 -- FINAL EVALUATION (once; config fixed on dev beforehand)
+--------------------------------------------------------------------------------
+  Systems: SCB, frozen extension, base code-step (fixed harness), M_RFT, M_GRPO,
+  Qwen3-4B-think sp2, phi-4 sp2.
+  Sets: CLCCD test java/rust, hardeval java/rust, PolyHuman java.
+  Test-time search for trained models: single trajectory vs MCTS 8 rollouts, chosen on dev.
+  3 seeds for the trained systems; paired bootstrap by problem.
+  Metrics: F1, P, R; BA, MCC, bug->clone rate; cost (GPU-s, tokens, peak memory per pair).
+  Contamination note: Qwen3 pretraining may include CodeNet/Codeforces; training data
+  excludes eval problems (1.3) -- state both.
+
+6. ABLATIONS FOR THE FOLLOW-UP PAPER (dev for choices, locked sets for final numbers)
+--------------------------------------------------------------------------------
+  * RFT rounds 1 / 2 / 3; GRPO after RFT vs GRPO from base (if budget allows).
+  * Training data: CodeNet only vs + CodeContests; with vs without same-task negatives
+    (expect: without them, BA on hard sets falls back to SCB-like behaviour).
+  * Trained model WITHOUT tools (reading only): does the gain come from execution?
+  * Rust as transfer (Java-heavy training) vs with the small Rust share.
+  * Reward shaping on/off (4.7).
+
+7. RISKS AND MITIGATIONS
+--------------------------------------------------------------------------------
+  Reward hacking with invalid inputs -> validity oracle; anti-hacking penalty; monitor 4.5.
+  Shortcut "different task -> non-clone" -> 40% same-task negatives in every round/batch.
+  Low same-task yield in RFT r=1 -> up-weight hard pairs; more rollouts on them; R7 cold start.
+  Rust data scarcity (131 problems) -> treat Rust as transfer; vendored crates (0.2).
+  SFT pipeline bugs (history) -> 0.5 smoke tests before any real run.
+  RL framework does not install offline -> option C (own loop) is always possible.
+  Harness change (0.1/0.2) shifts the baseline -> re-measure M0 on dev (0.7); report the
+  base code-step with the same harness in Phase 5.
+  Overfitting to dev -> final numbers only on locked sets, once.
+  Long tails (looping programs) -> per-child timeout; per-pair wall-clock cap in sampling.
+
+8. TIMELINE AND GPU BUDGET (estimates; queue time extra, fairshare ~0.07-0.33)
+--------------------------------------------------------------------------------
+  Phase 0   1-1.5 weeks, mostly CPU                          ~10 GPU-h
+  Phase 1   3 rounds x ~1 week (sampling dominates)          ~150-180 GPU-h
+  Phase 2   1 week infra spike already in 0.6; 1-2 weeks RL   ~100-200 GPU-h
+  Phase 3   1 week                                           ~60-80 GPU-h
+  Total ~5-7 weeks, ~320-470 GPU-h. Phase 1 alone (RFT, no GRPO) is a publishable unit if
+  G1 passes; GRPO is added only if RFT helps but plateaus, or as the planned second stage.
+
+9. DECISIONS (user, 2026-10-05)
+--------------------------------------------------------------------------------
+  D1 Scope: FOLLOW-UP paper for now; folded into the current paper only if results are good enough
+     and ready fast enough.
+  D2 Phase 0 APPROVED (recommendation): harness changes on a NEW branch off codestep-prompt.
+  D3 CodeContests train APPROVED as training data (exclusions in 1.3 apply).
+  D4 (recommendation accepted) Budget: ~200 GPU-h ceiling through gate G1 (Phase 0 + RFT rounds);
+     GRPO (~100-200 GPU-h more) needs a new go after G1. PRIORITY: the current paper's runs always
+     come first (PolyHuman ext, ext cost row, optional rust v3 code-step). Do not submit training
+     jobs while a paper job is pending, except CPU work.
+  D5 (recommendation accepted) Cold start ONLY IF (a) RFT round 1 keeps < 15% of same-task pairs or
+     < 500 same-task paths, AND (b) [2026-10-05: user says Anthropic's confirmation of 2026-10-01 suffices -> condition met]. Then <= 300
+     traces, real harness outputs only, tagged, disclosed as distillation, ablated (with vs without).
+  TRACES (user request 2026-10-05: "use Claude's knowledge to create traces or fix the model traces"):
+     see section 10.
+
+10. CLAUDE'S ROLE IN TRAINING DATA
+--------------------------------------------------------------------------------
+  Allowed now (no Claude text becomes a training target):
+    * Tooling: validity oracle, input generators per problem (as tools, not targets), verifier,
+      filters, trace serialisation, reward code, failure analysis of model trajectories.
+    * PROGRAMMATIC repair of model trajectories: drop failed/hollow steps that a later retry fixed;
+      cut the path after the decisive verified observation + verdict; re-run a model-written step
+      in the harness to refresh its observation. The kept text is the model's own.
+    * Prompt text and few-shot examples (prompt, not training targets).
+  Allowed within the approved scope (user, 2026-10-05: Anthropic's confirmation suffices), kept small:
+    * Claude-WRITTEN traces: Claude chooses the inputs and writes the step code + analysis; the
+      harness produces every output (rule R1: never hand-traced values).
+    * Claude-EDITED model traces (rewriting the model's reasoning/code): these also count as Claude
+      outputs used as training targets -> same limits, same disclosure.
+  Every Claude-touched example carries a provenance tag ("claude_written" / "claude_edited") so it
+  can be counted, ablated and reported.
+================================================================================

@@ -1,0 +1,44 @@
+{
+  "construction": "concatenation_of_existing_published_study_sets",
+  "note": "same/different are preserved source subgroups, not inferred labels",
+  "language_pairs": {
+    "python_java": {
+      "output_file": "test_combined_python_java_2000.jsonl",
+      "rows": 2000,
+      "source_group_rows": {
+        "same": 1000,
+        "different": 1000
+      },
+      "sha256": "10d633d94c541067d08d7ba46b7688dc4075c748c58a6fbc583d52662761e274",
+      "sources": {
+        "same": {
+          "file": "/Users/mohamadkhajezade/workspace/server-files-transfered/rstar-xccd-nibi/eval_data/test_same_python_java.jsonl",
+          "sha256": "cbb1f8cb5f52e6127b84144b6f4ffdb0dc733a1f3dd681c9fcfb32322e93412b"
+        },
+        "different": {
+          "file": "/Users/mohamadkhajezade/workspace/server-files-transfered/rstar-xccd-nibi/eval_data/test_different_python_java.jsonl",
+          "sha256": "7acc0b19519acb8fe35a151cbcbbedcf524b85ec2683727de7b3259f6d3a4272"
+        }
+      }
+    },
+    "python_rust": {
+      "output_file": "test_combined_python_rust_2000.jsonl",
+      "rows": 2000,
+      "source_group_rows": {
+        "same": 1000,
+        "different": 1000
+      },
+      "sha256": "3e306998adeeb4678ef7a3e8f65c26ad3b0ce3e9517177c55b7cecd6c97db035",
+      "sources": {
+        "same": {
+          "file": "/Users/mohamadkhajezade/workspace/server-files-transfered/rstar-xccd-nibi/eval_data/test_same_python_rust.jsonl",
+          "sha256": "79a67bd7652cf12d111987f61695584e044635c5bd17de8e66dc239e22e17bb2"
+        },
+        "different": {
+          "file": "/Users/mohamadkhajezade/workspace/server-files-transfered/rstar-xccd-nibi/eval_data/test_different_python_rust.jsonl",
+          "sha256": "be43960dc73c32f6e52f4341cc578c82f0394365ff4bc4b9be0942b032c9f314"
+        }
+      }
+    }
+  }
+}

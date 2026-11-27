@@ -1,0 +1,74 @@
+# WIDE re-mining config for the rust hard-codenet subset (2026-09-24).
+# Doubles n_generate_sample/best_of (4 -> 8) vs. the standard
+# my_test_mcts_qwen3_4b_depth_16_1gpu_sampling_rl_mining.yaml, and bumps
+# iterations well above n_generate_sample -- NOT a single-parameter change,
+# for two reasons discovered while planning this:
+#
+# 1. vLLM constraint: llm_engine.py passes best_of=config.best_of,
+#    n=config.n_generate_sample straight into SamplingParams, which
+#    requires best_of >= n. Raising n_generate_sample alone without also
+#    raising best_of would crash at generation time.
+#
+# 2. MCTS depth-guard interaction (methodology.tex Sec. mcts_search,
+#    "Technical contribution" paragraph): the recent select_child() fix
+#    restricts competition to a node's not-yet-visited children whenever
+#    any exist, so clearing one level of the tree requires at least
+#    n_generate_sample rollouts. The STANDARD mining config already had
+#    iterations(3) < n_generate_sample(4) -- i.e. the guard was ALREADY the
+#    binding constraint, and the search likely never got past depth 1 on
+#    the rust hard-codenet mining run this config variant is meant to
+#    improve on. Simply widening n_generate_sample further without also
+#    raising iterations would make this strictly worse (even less budget
+#    to clear even one level). iterations=12 here clears one full level at
+#    n_generate_sample=8 (8 rollouts) with 4 rollouts of budget left over
+#    for a second level, instead of 0.
+#
+# Rationale for widening at all: the rust hard-codenet mining run
+# (eval_data/failed_codenet_python_rust.jsonl, 93 questions, standard
+# config) only recovered 11/93 (11.8%) questions with >=1 safe leaf, and
+# those 11 gave just 46 examples total (2-6 near-duplicate leaves each) --
+# see SFT_DATA_PROCESS.txt section 8. This config is a second attempt at
+# the SAME 93 questions with a wider budget, to see whether more candidates
+# per expansion and enough iterations to actually use them recovers more of
+# the 82 still-unrecovered questions, before concluding they're genuinely
+# out of reach at this model scale.
+#
+# Everything else (temperature, top_p, few-shot pair, step delimiters,
+# max_depth) is unchanged from the standard mining config -- this is
+# strictly a search-budget widening, not a prompt or decoding change.
+
+mode: "mcts"
+model_dir: ""
+
+few_shot_path: "./rstar_deepthink/few_shots/few_shot_imprvoed.json"
+prompt_path: "./rstar_deepthink/few_shots/mcts_prompt.json"
+
+swap_space: 8
+temperature: 0.9
+top_p: 0.9
+top_k: 20
+repetition_penalty: 1.1
+min_tokens: 8
+errors_threshold: 2
+
+prompt_wrap: "rstar"
+result_unwrap: "rstar"
+step_delim: "\n"
+stop: ["<end_of_step>", "<end_of_code>", "<end_of_output>", "<end_of_answer>"]
+
+max_depth: 16
+n_generate_sample: 8
+best_of: 8
+is_sampling: True
+iterations: 12
+max_tokens: 512
+
+need_value_func: False
+batch_size: 1
+num_few_shot: 2
+max_model_len: 16384
+c_puct: 2
+terminal_sample: True
+
+llm_gpu_memory_utilization: 0.90
+tp: 1
