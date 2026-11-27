@@ -30,9 +30,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "eval_data/e16a"))
-import summarize_baselines as S  # noqa: E402
-import verdict_parser as V  # noqa: E402
-from rescore_runs import RULES  # noqa: E402
+S = V = RULES = None  # modules that read raw outputs; imported in main() unless --from-dump is given
 
 E, D = "eval_data/e16a", "eval_data/paper_prompt_replication"
 SETS = [("CodeNet Java", "hardeval_python_java_codenet", "hard-locked"),
@@ -148,9 +146,23 @@ def main():
     ap.add_argument("--bootstrap", type=int, default=5000)
     ap.add_argument("--parser", default="final", choices=["final", "explicit21", "explicit1", "broad"])
     ap.add_argument("--grep", default=None, help="print only rows whose system name matches this regex")
+    ap.add_argument("--dump", default=None, help="write the per-pair predictions of every system to this directory")
+    ap.add_argument("--from-dump", default=None, help="score from the files written by --dump; no raw model output is needed")
     args = ap.parse_args()
     rows, store = [], {}
+    if not args.from_dump:
+        global S, V, RULES
+        import summarize_baselines as S
+        import verdict_parser as V
+        from rescore_runs import RULES
     for set_name, stem, prefix in SETS:
+        if args.from_dump:  # the same structure as below, read back from predictions_<stem>.json
+            if os.path.exists(f"{args.from_dump}/predictions_{stem}.json"):
+                d = json.load(open(f"{args.from_dump}/predictions_{stem}.json"))
+                store[set_name] = ({int(i): m for i, m in d["pairs"].items()},
+                                   {lab: ({int(i): v for i, v in x["predictions"].items()}, x["note"], x["trees"], x["source_file"])
+                                    for lab, x in d["systems"].items()})
+            continue
         if not os.path.exists(f"{E}/{stem}_meta.jsonl"):
             continue
         meta = {int(m["index"]): m for m in map(json.loads, open(f"{E}/{stem}_meta.jsonl"))}
@@ -192,6 +204,15 @@ def main():
                     {int(r["index"]): ("non-clone" if "-> DIFFERENT" in (r.get("harness_report") or "") else "clone") for r in map(json.loads, open(f))},
                     "non-clone if any test input gives DIFFERENT, else clone; reference, no decision generation", None, Path(f).name)
         store[set_name] = (meta, systems)
+    if args.dump:  # one file per set: the pairs (identifiers, kind, witness input) and each system's label per pair
+        os.makedirs(args.dump, exist_ok=True)
+        for set_name, stem, _ in SETS:
+            if set_name in store:
+                meta, systems = store[set_name]
+                json.dump({"set": set_name, "parser": args.parser, "pairs": {str(i): m for i, m in meta.items()},
+                           "systems": {lab: {"predictions": {str(i): v for i, v in p.items()}, "note": note, "trees": ntree, "source_file": fname}
+                                       for lab, (p, note, ntree, fname) in systems.items()}},
+                          open(f"{args.dump}/predictions_{stem}.json", "w"), indent=0)
     for a, b, name in POOLED:  # the same systems on two sets with disjoint problems, scored as one set
         if a in store and b in store:
             (ma, xa), (mb, xb) = store[a], store[b]
