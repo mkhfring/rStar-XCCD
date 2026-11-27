@@ -44,7 +44,10 @@ TREES = [("SCB, Python-only (tested non-clone)", "pyonly", "tested", "frozen, fi
          ("M2-A harness OFF, 8 rollouts (clone-on-disagreement)", "m2-noharness-it8v3", "current", "post-hoc"),
          ("M2-A harness OFF, 8 rollouts (majority)", "m2-noharness-it8v3", "majority", "post-hoc"),
          ("M2-B harness on, 2 rollouts, v3 (clone-on-disagreement)", "m2-ext-it2v3", "current", "post-hoc"),
-         ("Harness on, 2 rollouts, v1 scores (clone-on-disagreement)", "ext", "current", "run of 1 Oct 2026")]
+         ("M2-B harness on, 2 rollouts, v3 (majority)", "m2-ext-it2v3", "majority", "post-hoc"),
+         ("Harness on, 2 rollouts, v1 scores (clone-on-disagreement)", "ext", "current", "run of 1 Oct 2026"),
+         ("Harness-run, 8 rollouts, run 2 (clone-on-disagreement)", "ext-it8v3-s2", "current", "repeat run, seed 2"),
+         ("Harness-run, 8 rollouts, run 3 (clone-on-disagreement)", "ext-it8v3-s3", "current", "repeat run, seed 3")]
 REF = "Harness-run, 8 rollouts (clone-on-disagreement)"
 NAME = re.compile(r"\.jsonl\.(?P<model>.+?)\.(?P<prompt>sp1|sp2|sim|reas|inte|sl)\.(?P<variant>think|nothink)"
                   r"(?:\.s(?P<seed>\d+))?(?:\.n(?P<n>\d+))?\.(?P<ts>\d{14})\.jsonl$")
@@ -129,6 +132,9 @@ def main():
             if not fs:
                 continue
             t = {int(r["index"]): r["rstar"] for r in map(json.loads, open(fs[-1])) if "rstar" in r}
+            if len(t) < len(meta):  # a run that is still in progress is not scored
+                print(f"  [{set_name}] {label}: incomplete, {len(t)} of {len(meta)} pairs; skipped", file=sys.stderr)
+                continue
             fn_ = majority if rule == "majority" else RULES[rule]
             systems[label] = ({i: fn_(t[i]) for i in t}, note, len(t), Path(fs[-1]).name)
         for f in sorted(glob.glob(f"{D}/{stem}.jsonl.*.jsonl")):
