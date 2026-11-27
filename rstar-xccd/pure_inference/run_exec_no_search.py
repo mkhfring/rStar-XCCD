@@ -15,6 +15,12 @@ Protocol, fixed before any run:
   - evaluation: the selected variant, once, on the locked CodeNet sets and on PolyHuman. Nothing else is tuned.
 A rule-only reference (non-clone if any input gives DIFFERENT, else clone) is computed offline from the reports.
 
+Change after the first development pass (27 Nov 2026, before any run on an evaluation set): in that pass the
+stage-1 generation used all 8192 new tokens without closing its thinking block for 179 of 500 pairs (91 Java, 88 Rust),
+so these pairs had no test input. Stage 1 now makes one more generation without thinking for every pair that has no
+test input after the first one, and inputs are no longer taken from an unfinished thinking block. The development pass
+was repeated with this change (both decision variants) and the selection rule above is applied to the repeated pass.
+
 Output: eval_data/paper_prompt_replication/<file>.Qwen3-4B.exec.<think|nothink>.s<seed>.<ts>.jsonl, in the format
 of run_clccd_paper_prompts.py (raw_output = the decision), plus stage1_raw, test_inputs and harness_report.
 
@@ -60,9 +66,9 @@ def pair_text(query, a, b):  # the user-message layout of run_clccd_paper_prompt
     return f"""{query} \n Code A: ``` {a} ``` \n Code B: ```{b}``` \n"""
 
 
-def parse_inputs(raw):
+def parse_inputs(raw, thinking=True):
     """Test inputs of stage 1: ```input blocks after the thinking block; any fenced block as a fallback."""
-    if raw is None:
+    if raw is None or (thinking and "</think>" not in raw):  # no answer, or thinking that used all its tokens
         return []
     text = raw.split("</think>", 1)[1] if "</think>" in raw else raw
     blocks = INPUT_RE.findall(text) or ANY_BLOCK_RE.findall(text)
@@ -149,6 +155,11 @@ def main():
         ab = {i: (codes[i]["codeA"], codes[i]["codeB"]) for i in ok}
         s1 = dict(zip(ok, generate([pair_text(GEN_QUERY, *ab[i]) for i in ok], True)))
         inputs = {i: parse_inputs(s1[i]) for i in ok}
+        redo = [i for i in ok if not inputs[i]]  # one retry without thinking for pairs that have no test input
+        s1b = dict(zip(redo, generate([pair_text(GEN_QUERY, *ab[i]) for i in redo], False)))
+        for i in redo:
+            inputs[i] = parse_inputs(s1b[i], thinking=False)
+        print(f"[{f}] stage 1: {len(redo)} pairs retried without thinking, {sum(bool(inputs[i]) for i in redo)} of them now have inputs", flush=True)
         with ThreadPoolExecutor(max_workers=args.workers) as ex:
             reports = dict(zip(ok, ex.map(run_pair, [(recs[i]["question"], inputs[i]) for i in ok])))
         n_in = sum(bool(inputs[i]) for i in ok)
@@ -162,7 +173,7 @@ def main():
                 for i, r in enumerate(recs):
                     fh.write(json.dumps({"index": r["index"], "question": r["question"], "answer": r["answer"],
                                          "prompt_tag": "exec", "variant": variant, "raw_output": dec.get(i),
-                                         "stage1_raw": s1.get(i), "test_inputs": inputs.get(i),
+                                         "stage1_raw": s1.get(i), "stage1_retry_raw": s1b.get(i), "test_inputs": inputs.get(i),
                                          "harness_report": reports.get(i)}) + "\n")
             print(f"[{f}] wrote {path.name}", flush=True)
 

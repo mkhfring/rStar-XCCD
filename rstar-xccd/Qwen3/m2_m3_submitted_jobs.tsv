@@ -23,3 +23,11 @@
 2026-11-27T02:26:19-05:00	q3-4b-polyhuman-noharness-it8v3-retry2	 10781634 10781635	rerun of the 652 PolyHuman harness-off pairs that failed with a Pool error, half 2
 2026-11-27T02:28:49-05:00	q3-4b-execns-dev	 10781745 10781746	run_exec_no_search_twin.sh, development hard sets, both decision variants
 2026-11-27T02:30:59-05:00	build-pool-rust-v2	10781854	run_build_pool_rust_v2_cpu.sh (CPU), larger Rust pool
+2026-11-27T03:49:16-05:00	q3-4b-execns-dev2	 10785020 10785023	repeat of the development pass with the stage-1 retry without thinking (179 of 500 pairs had no test input in the first pass)
+2026-11-27T03:50:32-05:00	q3-4b-hard2-pyonly-rust	 10785113 10785115	second locked Rust set (19 problems): run_scb_search_twin.sh eval_data/e16a/hardeval2_python_rust_codenet.jsonl config/qwen3_4b_ablation_pyonly_1gpu.yaml hard2-locked-pyonly
+2026-11-27T03:50:35-05:00	q3-4b-hard2-ext-it8v3-rust	 10785121 10785123	second locked Rust set (19 problems): run_scb_search_twin.sh eval_data/e16a/hardeval2_python_rust_codenet.jsonl config/qwen3_4b_stepb_ext_rust_it8_v3_1gpu.yaml hard2-locked-ext-it8v3
+2026-11-27T03:50:40-05:00	q3-4b-hard2-m2-noharness-it8v3-rust	 10785152 10785153	second locked Rust set (19 problems): run_scb_search_twin.sh eval_data/e16a/hardeval2_python_rust_codenet.jsonl config/qwen3_4b_m2_noharness_rust_it8_v3_1gpu.yaml hard2-locked-m2-noharness-it8v3
+2026-11-27T03:50:45-05:00	q3-4b-hard2-m2-ext-it2v3-rust	 10785154 10785156	second locked Rust set (19 problems): run_scb_search_twin.sh eval_data/e16a/hardeval2_python_rust_codenet.jsonl config/qwen3_4b_stepb_ext_rust_it2_v3_1gpu.yaml hard2-locked-m2-ext-it2v3
+2026-11-27T03:50:50-05:00	q3-4b-hard2-ext-rust	 10785161 10785166	second locked Rust set (19 problems): run_scb_search_twin.sh eval_data/e16a/hardeval2_python_rust_codenet.jsonl config/qwen3_4b_hard_autocode2_rustv4_1gpu.yaml hard2-locked-ext
+2026-11-27T03:50:50-05:00	lit-q3-4b-nothink-hard2	 10785168 10785170	second locked Rust set (19 problems): run_litprompts_sametask_twin.sh --model_dir Qwen3-4B --prompts sp2 task --seed 1
+2026-11-27T03:50:50-05:00	lit-q3-4b-think-hard2	 10785172 10785173	second locked Rust set (19 problems): run_litprompts_sametask_twin.sh --model_dir Qwen3-4B --prompts sp2 task --enable_thinking --max_tokens 8192 --max_model_len 32768 --temperature 0.6 --top_p 0.95 --top_k 20 --seed 1

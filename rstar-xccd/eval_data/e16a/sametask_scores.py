@@ -16,6 +16,7 @@ Usage (from rstar-xccd/, ../venv-qwen3):
   python eval_data/e16a/sametask_scores.py [--out eval_data/e16a/sametask_scores_YYYY-MM-DD.csv] [--bootstrap 5000]
 """
 import argparse
+import os
 import csv
 import glob
 import json
@@ -36,7 +37,10 @@ from rescore_runs import RULES  # noqa: E402
 E, D = "eval_data/e16a", "eval_data/paper_prompt_replication"
 SETS = [("CodeNet Java", "hardeval_python_java_codenet", "hard-locked"),
         ("CodeNet Rust", "hardeval_python_rust_codenet", "hard-locked"),
-        ("PolyHuman Java", "polyhuman_python_java", "polyhuman")]
+        ("PolyHuman Java", "polyhuman_python_java", "polyhuman"),
+        ("CodeNet Rust, second set", "hardeval2_python_rust_codenet", "hard2-locked")]
+# pooled analyses fixed in hardeval2_rust_PLAN.txt before any run on the second set: (first set, second set, name)
+POOLED = [("CodeNet Rust", "CodeNet Rust, second set", "CodeNet Rust, both sets pooled")]
 # tree systems: label, branch suffix after "<prefix>-", aggregation rule, note
 TREES = [("SCB, Python-only (tested non-clone)", "pyonly", "tested", "frozen, first locked evaluation"),
          ("Harness-run, 8 rollouts (clone-on-disagreement)", "ext-it8v3", "current", "frozen, first locked evaluation"),
@@ -49,9 +53,10 @@ TREES = [("SCB, Python-only (tested non-clone)", "pyonly", "tested", "frozen, fi
          ("Harness-run, 8 rollouts, run 2 (clone-on-disagreement)", "ext-it8v3-s2", "current", "repeat run, seed 2"),
          ("Harness-run, 8 rollouts, run 3 (clone-on-disagreement)", "ext-it8v3-s3", "current", "repeat run, seed 3")]
 # reruns of pairs whose execution failed: tree suffix -> (input-stem suffix, branch suffix of the rerun)
-RETRY = {"ext-it8v3-s2": ("_s2retry", "ext-it8v3-s2retry"), "m2-ext-it2v3": ("_m2Bretry", "m2-ext-it2v3-retry")}
+RETRY = {"ext-it8v3-s2": [("_s2retry", "ext-it8v3-s2retry")], "m2-ext-it2v3": [("_m2Bretry", "m2-ext-it2v3-retry")],
+         "m2-noharness-it8v3": [("_m2Aretry1", "m2-noharness-it8v3-retry"), ("_m2Aretry2", "m2-noharness-it8v3-retry")]}
 REF = "Harness-run, 8 rollouts (clone-on-disagreement)"
-NAME = re.compile(r"\.jsonl\.(?P<model>.+?)\.(?P<prompt>task|sp1|sp2|sim|reas|inte|sl|task)\.(?P<variant>think|nothink)"
+NAME = re.compile(r"\.jsonl\.(?P<model>.+?)\.(?P<prompt>task|sp1|sp2|sim|reas|inte|sl|task|exec)\.(?P<variant>think|nothink)"
                   r"(?:\.s(?P<seed>\d+))?(?:\.n(?P<n>\d+))?\.(?P<ts>\d{14})\.jsonl$")
 
 
@@ -65,6 +70,7 @@ def load_preds(path, prompt, thinking, parser):
     """Predictions of one literature-prompt run under one parser: final = final-verdict-v3 (primary),
     explicit21 / explicit1 = the two explicit-answer parsers, broad = the runner's parser with prose fallback (paper tables of October)."""
     out = {}
+    prompt = "sp2" if prompt == "exec" else prompt  # same yes / no answer format
     for r in map(json.loads, open(path)):
         raw = r.get("raw_output")
         if parser == "broad":
@@ -143,17 +149,11 @@ def main():
     ap.add_argument("--parser", default="final", choices=["final", "explicit21", "explicit1", "broad"])
     ap.add_argument("--grep", default=None, help="print only rows whose system name matches this regex")
     args = ap.parse_args()
-    rows = []
+    rows, store = [], {}
     for set_name, stem, prefix in SETS:
+        if not os.path.exists(f"{E}/{stem}_meta.jsonl"):
+            continue
         meta = {int(m["index"]): m for m in map(json.loads, open(f"{E}/{stem}_meta.jsonl"))}
-        kinds = {k: [i for i in meta if meta[i]["kind"] == k] for k in ("clone", "hn_output", "cross")}
-        hard = kinds["clone"] + kinds["hn_output"]
-        pids = sorted({meta[i]["p_id1"] for i in hard})
-        pos = {p: k for k, p in enumerate(pids)}
-        G = np.zeros((len(hard), len(pids)))
-        for r, i in enumerate(hard):
-            G[r, pos[meta[i]["p_id1"]]] = 1
-        W = np.random.default_rng(20261126).multinomial(len(pids), np.full(len(pids), 1 / len(pids)), size=args.bootstrap)
         systems = {}
         for label, suffix, rule, note in TREES:
             fs = sorted(glob.glob(f"{E}/{stem}_depth_16.jsonl.mcts.Qwen3-4B.{prefix}-{suffix}.*.jsonl"))
@@ -163,8 +163,8 @@ def main():
             t = {int(r["index"]): r["rstar"] for r in map(json.loads, open(fs[-1])) if r.get("rstar")}
             nretry = 0
             if suffix in RETRY and len(t) < len(meta):  # pairs that failed to execute were rerun under the same config
-                rs = sorted(glob.glob(f"{E}/{stem}{RETRY[suffix][0]}_depth_16.jsonl.mcts.Qwen3-4B.{prefix}-{RETRY[suffix][1]}.*.jsonl"))
-                for r in (map(json.loads, open(rs[-1])) if rs else []):
+                rs = [g[-1] for g in (sorted(glob.glob(f"{E}/{stem}{a}_depth_16.jsonl.mcts.Qwen3-4B.{prefix}-{b}.*.jsonl")) for a, b in RETRY[suffix]) if g]
+                for r in (json.loads(l) for f in rs for l in open(f)):
                     if r.get("rstar") and int(r["index"]) not in t:
                         t[int(r["index"])] = r["rstar"]; nretry += 1
                 note = f"{note}; {nretry} pairs rerun after an execution failure"
@@ -187,6 +187,27 @@ def main():
             label = f"{m['model']}, {m['prompt']}, {'thinking' if var == 'think' else 'no thinking'}, seed {m['seed'] or '-'}"
             systems[label] = (load_preds(f, m["prompt"], var == "think", args.parser), f"literature prompt, parser {args.parser}",
                               None, Path(f).name)
+        store[set_name] = (meta, systems)
+    for a, b, name in POOLED:  # the same systems on two sets with disjoint problems, scored as one set
+        if a in store and b in store:
+            (ma, xa), (mb, xb) = store[a], store[b]
+            meta = {**{(0, i): m for i, m in ma.items()}, **{(1, i): m for i, m in mb.items()}}
+            systems = {}
+            for lab in xa:
+                if lab in xb:
+                    pa, pb = xa[lab][0], xb[lab][0]
+                    systems[lab] = ({**{(0, i): v for i, v in pa.items()}, **{(1, i): v for i, v in pb.items()}}, xa[lab][1] + "; pooled",
+                                    None if xa[lab][2] is None else xa[lab][2] + xb[lab][2], xa[lab][3] + " + " + xb[lab][3])
+            store[name] = (meta, systems)
+    for set_name, (meta, systems) in store.items():
+        kinds = {k: [i for i in meta if meta[i]["kind"] == k] for k in ("clone", "hn_output", "cross")}
+        hard = kinds["clone"] + kinds["hn_output"]
+        pids = sorted({meta[i]["p_id1"] for i in hard})
+        pos = {p: k for k, p in enumerate(pids)}
+        G = np.zeros((len(hard), len(pids)))
+        for r, i in enumerate(hard):
+            G[r, pos[meta[i]["p_id1"]]] = 1
+        W = np.random.default_rng(20261126).multinomial(len(pids), np.full(len(pids), 1 / len(pids)), size=args.bootstrap)
         ref = cells(meta, systems[REF][0], hard) if REF in systems else None
         for label, (p, note, ntree, fname) in systems.items():
             C = cells(meta, p, hard)

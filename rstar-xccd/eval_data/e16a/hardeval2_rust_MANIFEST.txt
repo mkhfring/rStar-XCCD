@@ -1,0 +1,6 @@
+LOCKED second Rust same-task set, created 2026-11-27 03:50 EST by make_rust_v2_set.py (seed 20261001-rust-v2). Do not tune against it.
+pairs 47 {'clone': 19, 'hn_output': 19, 'cross': 9}; problems 19; pool eval_data/e16a/pool_rust_v2wa300.jsonl (139 problems kept by the builder)
+Built after the first locked evaluation and before any model run on these problems; caps: 300 Wrong Answer, 8 Accepted Python, 8 Accepted Rust, 6000 characters. 10 of the 19 problems involve a program longer than the CLCCD test maximum (2994 chars). No problem of the first locked Rust set.
+sha256 d22ab86d7d7eb37a5964c192ce28eeef7d3c4ee75122f908fe6e2507659474d3  eval_data/e16a/hardeval2_python_rust_codenet.jsonl
+sha256 0149893df9cd157134ffbd542ad6c294997cfcb13ccfd3032466ebd5ccdd14ba  eval_data/e16a/hardeval2_python_rust_codenet_meta.jsonl
+problem ids: p02552 p02698 p02716 p02743 p02745 p02839 p02874 p02889 p03194 p03275 p03277 p03409 p03464 p03482 p03607 p03741 p03837 p03840 p03937

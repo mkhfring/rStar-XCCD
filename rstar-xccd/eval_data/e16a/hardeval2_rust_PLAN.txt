@@ -1,0 +1,11 @@
+Analysis plan for the second locked Rust set (hardeval2_python_rust_codenet, 19 problems, 47 pairs), written 27 Nov 2026
+03:55 EST, after the set was locked and before any model run on it.
+- The larger build (up to 300 Wrong Answer submissions tried per problem, all 163 remaining eligible Rust problems) gave
+  19 usable problems, fewer than the 36 of the first set. It is therefore a supplement, not a larger set.
+- Systems, each run once with its frozen configuration: Python-only SCB; harness configuration, 8 rollouts; no harness-side
+  execution, 8 rollouts; harness-side execution, 2 rollouts; first version; Qwen3-4B with the task prompt and with the
+  literature prompt (with and without thinking); execution without search (the variant selected on the development sets).
+- Primary analysis: the 19 problems pooled with the 36 problems of the first locked Rust set (55 problems), same metrics,
+  same scoring, same paired bootstrap over problems (5,000 resamples, rng 20261126), reference = harness configuration.
+- The 19-problem set is also reported alone. All results are reported whatever their direction. No rerun except for pairs
+  whose execution fails with an infrastructure error.
