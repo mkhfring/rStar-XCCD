@@ -24,7 +24,8 @@
 3. agreement over 11 systems: negatives not rejected by k systems: k=0: 4, k=1: 7, k=2: 6, k=3: 8, k=4: 12, k=5: 10, k=6: 15, k=7: 21, k=8: 16, k=9: 20, k=10: 21, k=11: 10
    prompted systems only (9): not rejected by all 9: 27; by at least 7: 65; rejected by all 9: 4
    rejected by at least one of the 11 systems: 140 of 150; clones accepted by all 11: 47; by none: 0
-4. harness-off run not complete on this set (327 trees)
+4. clone: second program compiled in the tree: harness off 149/150; frozen 149/150; labelled clone: off 93, frozen 108
+4. same-task negative: second program compiled in the tree: harness off 145/150; frozen 147/150; labelled clone: off 42, frozen 39
 
 ######## CodeNet Rust: 36 clones, 36 same-task negatives
 1. operating points: predict clone if the share of clone votes is at least t (pairs without a vote count as errors)

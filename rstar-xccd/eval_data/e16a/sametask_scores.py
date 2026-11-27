@@ -48,8 +48,10 @@ TREES = [("SCB, Python-only (tested non-clone)", "pyonly", "tested", "frozen, fi
          ("Harness on, 2 rollouts, v1 scores (clone-on-disagreement)", "ext", "current", "run of 1 Oct 2026"),
          ("Harness-run, 8 rollouts, run 2 (clone-on-disagreement)", "ext-it8v3-s2", "current", "repeat run, seed 2"),
          ("Harness-run, 8 rollouts, run 3 (clone-on-disagreement)", "ext-it8v3-s3", "current", "repeat run, seed 3")]
+# reruns of pairs whose execution failed: tree suffix -> (input-stem suffix, branch suffix of the rerun)
+RETRY = {"ext-it8v3-s2": ("_s2retry", "ext-it8v3-s2retry"), "m2-ext-it2v3": ("_m2Bretry", "m2-ext-it2v3-retry")}
 REF = "Harness-run, 8 rollouts (clone-on-disagreement)"
-NAME = re.compile(r"\.jsonl\.(?P<model>.+?)\.(?P<prompt>task|sp1|sp2|sim|reas|inte|sl)\.(?P<variant>think|nothink)"
+NAME = re.compile(r"\.jsonl\.(?P<model>.+?)\.(?P<prompt>task|sp1|sp2|sim|reas|inte|sl|task)\.(?P<variant>think|nothink)"
                   r"(?:\.s(?P<seed>\d+))?(?:\.n(?P<n>\d+))?\.(?P<ts>\d{14})\.jsonl$")
 
 
@@ -158,8 +160,15 @@ def main():
             fs = [f for f in fs if f.endswith(".jsonl")]
             if not fs:
                 continue
-            t = {int(r["index"]): r["rstar"] for r in map(json.loads, open(fs[-1])) if "rstar" in r}
-            if len(t) < len(meta):  # a run that is still in progress is not scored
+            t = {int(r["index"]): r["rstar"] for r in map(json.loads, open(fs[-1])) if r.get("rstar")}
+            nretry = 0
+            if suffix in RETRY and len(t) < len(meta):  # pairs that failed to execute were rerun under the same config
+                rs = sorted(glob.glob(f"{E}/{stem}{RETRY[suffix][0]}_depth_16.jsonl.mcts.Qwen3-4B.{prefix}-{RETRY[suffix][1]}.*.jsonl"))
+                for r in (map(json.loads, open(rs[-1])) if rs else []):
+                    if r.get("rstar") and int(r["index"]) not in t:
+                        t[int(r["index"])] = r["rstar"]; nretry += 1
+                note = f"{note}; {nretry} pairs rerun after an execution failure"
+            if len(t) < len(meta):  # an unfinished run, or one with failed pairs, is not scored
                 print(f"  [{set_name}] {label}: incomplete, {len(t)} of {len(meta)} pairs; skipped", file=sys.stderr)
                 continue
             fn_ = majority if rule == "majority" else RULES[rule]
