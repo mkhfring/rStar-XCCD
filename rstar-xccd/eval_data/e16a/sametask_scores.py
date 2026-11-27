@@ -76,6 +76,33 @@ def load_preds(path, prompt, thinking, parser):
     return out
 
 
+def load_votes(path, prompt, thinking, parser):
+    out = {}
+    for r in map(json.loads, open(path)):
+        raws = r.get("raw_outputs") or []
+        if parser == "broad":
+            out[int(r["index"])] = [None if x is None else S.parse_output(prompt, S.strip_thinking(x, thinking)) for x in raws]
+        elif parser == "final":
+            out[int(r["index"])] = [V.parse(x, prompt, thinking) for x in raws]
+        elif parser == "explicit21":
+            out[int(r["index"])] = [V._x2.parse(x, thinking) for x in raws]
+        else:
+            out[int(r["index"])] = [V._x.parse(x, prompt, thinking) for x in raws]
+    return out
+
+
+def vote(v, rule):
+    """Combine the answered samples of one pair; no answered sample -> unanswered."""
+    v = [x for x in v if x]
+    if not v:
+        return None
+    if rule == "any-clone":
+        return "clone" if "clone" in v else "non-clone"
+    if rule == "all-clone":
+        return "clone" if all(x == "clone" for x in v) else "non-clone"
+    return "clone" if v.count("clone") > v.count("non-clone") else "non-clone"
+
+
 def wilson(k, n, z=1.96):
     if n == 0:
         return (0.0, 0.0)
@@ -139,9 +166,15 @@ def main():
             systems[label] = ({i: fn_(t[i]) for i in t}, note, len(t), Path(fs[-1]).name)
         for f in sorted(glob.glob(f"{D}/{stem}.jsonl.*.jsonl")):
             m = NAME.search(f)
-            if not m or m["n"]:
+            if not m:
                 continue
             var = m["variant"]
+            if m["n"]:  # several samples per pair: majority is the rule chosen on development data (n8_dev_rule.py)
+                votes = load_votes(f, m["prompt"], var == "think", args.parser)
+                for rule, note in (("majority", "selected on development data"), ("any-clone", "reference, not selected"), ("all-clone", "reference, not selected")):
+                    lab = f"{m['model']}, {m['prompt']}, {'thinking' if var == 'think' else 'no thinking'}, {m['n']} samples ({rule})"
+                    systems[lab] = ({i: vote(v, rule) for i, v in votes.items()}, f"literature prompt, parser {args.parser}; {note}", None, Path(f).name)
+                continue
             label = f"{m['model']}, {m['prompt']}, {'thinking' if var == 'think' else 'no thinking'}, seed {m['seed'] or '-'}"
             systems[label] = (load_preds(f, m["prompt"], var == "think", args.parser), f"literature prompt, parser {args.parser}",
                               None, Path(f).name)

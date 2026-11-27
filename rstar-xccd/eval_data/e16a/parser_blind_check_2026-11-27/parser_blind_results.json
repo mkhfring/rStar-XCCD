@@ -1,0 +1,1082 @@
+[
+{
+"id": 0,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 1,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 2,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 3,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 4,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 5,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 6,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 7,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 8,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 9,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 10,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 11,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 12,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 13,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 14,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 15,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 16,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 17,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 18,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 19,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 20,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 21,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": null,
+"broad": "clone"
+},
+{
+"id": 22,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 23,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 24,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 25,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 26,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "non-clone"
+},
+{
+"id": 27,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 28,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 29,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 30,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 31,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 32,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 33,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 34,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 35,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": null,
+"broad": "clone"
+},
+{
+"id": 36,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": null,
+"broad": "clone"
+},
+{
+"id": 37,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 38,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": null,
+"broad": "clone"
+},
+{
+"id": 39,
+"model": "DeepSeek-Coder-V2-Lite-Instruct",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": null,
+"broad": "clone"
+},
+{
+"id": 40,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 41,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 42,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 43,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 44,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 45,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 46,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 47,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 48,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 49,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 50,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 51,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 52,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 53,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 54,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 55,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 56,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 57,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 58,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 59,
+"model": "phi-4",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 60,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 61,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 62,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 63,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 64,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": null,
+"broad": "non-clone"
+},
+{
+"id": 65,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 66,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 67,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 68,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 69,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": null,
+"broad": null
+},
+{
+"id": 70,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 71,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": null,
+"broad": "non-clone"
+},
+{
+"id": 72,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 73,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": null,
+"broad": "non-clone"
+},
+{
+"id": 74,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 75,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 76,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 77,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 78,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 79,
+"model": "Mistral-7B-Instruct-v0.3",
+"prompt": "sp1",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 80,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 81,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 82,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 83,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 84,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 85,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 86,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 87,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 88,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 89,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 90,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 91,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 92,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 93,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 94,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 95,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 96,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 97,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 98,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 99,
+"model": "Qwen3-4B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 100,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 101,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 102,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 103,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 104,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 105,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 106,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 107,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 108,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 109,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 110,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 111,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 112,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 113,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 114,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 115,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 116,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 117,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+},
+{
+"id": 118,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "clone",
+"final": "clone",
+"explicit": "clone",
+"broad": "clone"
+},
+{
+"id": 119,
+"model": "Qwen3-14B",
+"prompt": "sp2",
+"mine": "non-clone",
+"final": "non-clone",
+"explicit": "non-clone",
+"broad": "non-clone"
+}
+]

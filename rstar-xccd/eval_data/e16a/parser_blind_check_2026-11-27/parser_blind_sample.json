@@ -1,0 +1,962 @@
+[
+ {
+  "id": 0,
+  "file": "hardeval_python_java_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 212,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 1,
+  "file": "hardeval_python_java_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 67,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 2,
+  "file": "hardeval_python_java_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 14,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 3,
+  "file": "hardeval_python_java_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 315,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 4,
+  "file": "hardeval_python_java_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 199,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 5,
+  "file": "hardeval_python_java_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 194,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 6,
+  "file": "hardeval_python_java_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 164,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 7,
+  "file": "hardeval_python_rust_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 35,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 8,
+  "file": "hardeval_python_rust_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 23,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 9,
+  "file": "hardeval_python_rust_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 65,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 10,
+  "file": "hardeval_python_rust_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 63,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 11,
+  "file": "hardeval_python_rust_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 3,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 12,
+  "file": "hardeval_python_rust_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 60,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 13,
+  "file": "polyhuman_python_java.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126214022.jsonl",
+  "index": 161,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 14,
+  "file": "polyhuman_python_java.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126214022.jsonl",
+  "index": 159,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 15,
+  "file": "polyhuman_python_java.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126214022.jsonl",
+  "index": 587,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 16,
+  "file": "polyhuman_python_java.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126214022.jsonl",
+  "index": 688,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 17,
+  "file": "polyhuman_python_java.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126214022.jsonl",
+  "index": 487,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 18,
+  "file": "polyhuman_python_java.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126214022.jsonl",
+  "index": 122,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 19,
+  "file": "polyhuman_python_java.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp1.nothink.s1.20261126214022.jsonl",
+  "index": 27,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 20,
+  "file": "hardeval_python_java_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 64,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 21,
+  "file": "hardeval_python_java_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 258,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 22,
+  "file": "hardeval_python_java_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 72,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 23,
+  "file": "hardeval_python_java_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 92,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 24,
+  "file": "hardeval_python_java_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 172,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 25,
+  "file": "hardeval_python_java_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 62,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 26,
+  "file": "hardeval_python_java_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 87,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 27,
+  "file": "hardeval_python_rust_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 30,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 28,
+  "file": "hardeval_python_rust_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 88,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 29,
+  "file": "hardeval_python_rust_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 72,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 30,
+  "file": "hardeval_python_rust_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 85,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 31,
+  "file": "hardeval_python_rust_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 80,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 32,
+  "file": "hardeval_python_rust_codenet.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 29,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 33,
+  "file": "polyhuman_python_java.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126214022.jsonl",
+  "index": 456,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 34,
+  "file": "polyhuman_python_java.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126214022.jsonl",
+  "index": 62,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 35,
+  "file": "polyhuman_python_java.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126214022.jsonl",
+  "index": 280,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 36,
+  "file": "polyhuman_python_java.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126214022.jsonl",
+  "index": 344,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 37,
+  "file": "polyhuman_python_java.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126214022.jsonl",
+  "index": 4,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 38,
+  "file": "polyhuman_python_java.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126214022.jsonl",
+  "index": 326,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 39,
+  "file": "polyhuman_python_java.jsonl.DeepSeek-Coder-V2-Lite-Instruct.sp2.nothink.s1.20261126214022.jsonl",
+  "index": 172,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "DeepSeek-Coder-V2-Lite-Instruct"
+ },
+ {
+  "id": 40,
+  "file": "hardeval_python_java_codenet.jsonl.phi-4.sp2.nothink.s1.20261001042324.jsonl",
+  "index": 264,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 41,
+  "file": "hardeval_python_java_codenet.jsonl.phi-4.sp2.nothink.s1.20261001042324.jsonl",
+  "index": 172,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 42,
+  "file": "hardeval_python_java_codenet.jsonl.phi-4.sp2.nothink.s1.20261001042324.jsonl",
+  "index": 344,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 43,
+  "file": "hardeval_python_java_codenet.jsonl.phi-4.sp2.nothink.s1.20261001042324.jsonl",
+  "index": 182,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 44,
+  "file": "hardeval_python_java_codenet.jsonl.phi-4.sp2.nothink.s1.20261001042324.jsonl",
+  "index": 310,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 45,
+  "file": "hardeval_python_java_codenet.jsonl.phi-4.sp2.nothink.s1.20261001042324.jsonl",
+  "index": 201,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 46,
+  "file": "hardeval_python_java_codenet.jsonl.phi-4.sp2.nothink.s1.20261001042324.jsonl",
+  "index": 206,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 47,
+  "file": "hardeval_python_rust_codenet.jsonl.phi-4.sp2.nothink.s1.20261001042324.jsonl",
+  "index": 41,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 48,
+  "file": "hardeval_python_rust_codenet.jsonl.phi-4.sp2.nothink.s1.20261001042324.jsonl",
+  "index": 39,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 49,
+  "file": "hardeval_python_rust_codenet.jsonl.phi-4.sp2.nothink.s1.20261001042324.jsonl",
+  "index": 21,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 50,
+  "file": "hardeval_python_rust_codenet.jsonl.phi-4.sp2.nothink.s1.20261001042324.jsonl",
+  "index": 44,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 51,
+  "file": "hardeval_python_rust_codenet.jsonl.phi-4.sp2.nothink.s1.20261001042324.jsonl",
+  "index": 76,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 52,
+  "file": "hardeval_python_rust_codenet.jsonl.phi-4.sp2.nothink.s1.20261001042324.jsonl",
+  "index": 71,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 53,
+  "file": "polyhuman_python_java.jsonl.phi-4.sp2.nothink.s1.20261003215507.jsonl",
+  "index": 496,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 54,
+  "file": "polyhuman_python_java.jsonl.phi-4.sp2.nothink.s1.20261003215507.jsonl",
+  "index": 274,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 55,
+  "file": "polyhuman_python_java.jsonl.phi-4.sp2.nothink.s1.20261003215507.jsonl",
+  "index": 451,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 56,
+  "file": "polyhuman_python_java.jsonl.phi-4.sp2.nothink.s1.20261003215507.jsonl",
+  "index": 80,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 57,
+  "file": "polyhuman_python_java.jsonl.phi-4.sp2.nothink.s1.20261003215507.jsonl",
+  "index": 740,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 58,
+  "file": "polyhuman_python_java.jsonl.phi-4.sp2.nothink.s1.20261003215507.jsonl",
+  "index": 489,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 59,
+  "file": "polyhuman_python_java.jsonl.phi-4.sp2.nothink.s1.20261003215507.jsonl",
+  "index": 262,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "phi-4"
+ },
+ {
+  "id": 60,
+  "file": "hardeval_python_java_codenet.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 85,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 61,
+  "file": "hardeval_python_java_codenet.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 312,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 62,
+  "file": "hardeval_python_java_codenet.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 144,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 63,
+  "file": "hardeval_python_java_codenet.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 246,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 64,
+  "file": "hardeval_python_java_codenet.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 142,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 65,
+  "file": "hardeval_python_java_codenet.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 43,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 66,
+  "file": "hardeval_python_java_codenet.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 51,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 67,
+  "file": "hardeval_python_rust_codenet.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 48,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 68,
+  "file": "hardeval_python_rust_codenet.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 55,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 69,
+  "file": "hardeval_python_rust_codenet.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 85,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 70,
+  "file": "hardeval_python_rust_codenet.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 59,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 71,
+  "file": "hardeval_python_rust_codenet.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 60,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 72,
+  "file": "hardeval_python_rust_codenet.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213106.jsonl",
+  "index": 29,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 73,
+  "file": "polyhuman_python_java.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213451.jsonl",
+  "index": 506,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 74,
+  "file": "polyhuman_python_java.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213451.jsonl",
+  "index": 229,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 75,
+  "file": "polyhuman_python_java.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213451.jsonl",
+  "index": 107,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 76,
+  "file": "polyhuman_python_java.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213451.jsonl",
+  "index": 635,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 77,
+  "file": "polyhuman_python_java.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213451.jsonl",
+  "index": 457,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 78,
+  "file": "polyhuman_python_java.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213451.jsonl",
+  "index": 424,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 79,
+  "file": "polyhuman_python_java.jsonl.Mistral-7B-Instruct-v0.3.sp1.nothink.s1.20261126213451.jsonl",
+  "index": 557,
+  "prompt": "sp1",
+  "variant": "nothink",
+  "model": "Mistral-7B-Instruct-v0.3"
+ },
+ {
+  "id": 80,
+  "file": "hardeval_python_java_codenet.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 215,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 81,
+  "file": "hardeval_python_java_codenet.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 113,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 82,
+  "file": "hardeval_python_java_codenet.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 127,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 83,
+  "file": "hardeval_python_java_codenet.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 186,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 84,
+  "file": "hardeval_python_java_codenet.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 365,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 85,
+  "file": "hardeval_python_java_codenet.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 110,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 86,
+  "file": "hardeval_python_java_codenet.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 270,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 87,
+  "file": "hardeval_python_rust_codenet.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 48,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 88,
+  "file": "hardeval_python_rust_codenet.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 10,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 89,
+  "file": "hardeval_python_rust_codenet.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 39,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 90,
+  "file": "hardeval_python_rust_codenet.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 7,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 91,
+  "file": "hardeval_python_rust_codenet.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 68,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 92,
+  "file": "hardeval_python_rust_codenet.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213106.jsonl",
+  "index": 27,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 93,
+  "file": "polyhuman_python_java.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213417.jsonl",
+  "index": 103,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 94,
+  "file": "polyhuman_python_java.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213417.jsonl",
+  "index": 433,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 95,
+  "file": "polyhuman_python_java.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213417.jsonl",
+  "index": 8,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 96,
+  "file": "polyhuman_python_java.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213417.jsonl",
+  "index": 24,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 97,
+  "file": "polyhuman_python_java.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213417.jsonl",
+  "index": 568,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 98,
+  "file": "polyhuman_python_java.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213417.jsonl",
+  "index": 439,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 99,
+  "file": "polyhuman_python_java.jsonl.Qwen3-4B.sp2.nothink.s1.20261126213417.jsonl",
+  "index": 611,
+  "prompt": "sp2",
+  "variant": "nothink",
+  "model": "Qwen3-4B"
+ },
+ {
+  "id": 100,
+  "file": "hardeval_python_java_codenet.jsonl.Qwen3-14B.sp2.think.s1.20261126213106.jsonl",
+  "index": 340,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 101,
+  "file": "hardeval_python_java_codenet.jsonl.Qwen3-14B.sp2.think.s1.20261126213106.jsonl",
+  "index": 295,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 102,
+  "file": "hardeval_python_java_codenet.jsonl.Qwen3-14B.sp2.think.s1.20261126213106.jsonl",
+  "index": 104,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 103,
+  "file": "hardeval_python_java_codenet.jsonl.Qwen3-14B.sp2.think.s1.20261126213106.jsonl",
+  "index": 129,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 104,
+  "file": "hardeval_python_java_codenet.jsonl.Qwen3-14B.sp2.think.s1.20261126213106.jsonl",
+  "index": 359,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 105,
+  "file": "hardeval_python_java_codenet.jsonl.Qwen3-14B.sp2.think.s1.20261126213106.jsonl",
+  "index": 219,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 106,
+  "file": "hardeval_python_java_codenet.jsonl.Qwen3-14B.sp2.think.s1.20261126213106.jsonl",
+  "index": 249,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 107,
+  "file": "hardeval_python_rust_codenet.jsonl.Qwen3-14B.sp2.think.s1.20261126213106.jsonl",
+  "index": 27,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 108,
+  "file": "hardeval_python_rust_codenet.jsonl.Qwen3-14B.sp2.think.s1.20261126213106.jsonl",
+  "index": 54,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 109,
+  "file": "hardeval_python_rust_codenet.jsonl.Qwen3-14B.sp2.think.s1.20261126213106.jsonl",
+  "index": 45,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 110,
+  "file": "hardeval_python_rust_codenet.jsonl.Qwen3-14B.sp2.think.s1.20261126213106.jsonl",
+  "index": 31,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 111,
+  "file": "hardeval_python_rust_codenet.jsonl.Qwen3-14B.sp2.think.s1.20261126213106.jsonl",
+  "index": 20,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 112,
+  "file": "hardeval_python_rust_codenet.jsonl.Qwen3-14B.sp2.think.s1.20261126213106.jsonl",
+  "index": 64,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 113,
+  "file": "polyhuman_python_java.jsonl.Qwen3-14B.sp2.think.s1.20261126214613.jsonl",
+  "index": 7,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 114,
+  "file": "polyhuman_python_java.jsonl.Qwen3-14B.sp2.think.s1.20261126214613.jsonl",
+  "index": 517,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 115,
+  "file": "polyhuman_python_java.jsonl.Qwen3-14B.sp2.think.s1.20261126214613.jsonl",
+  "index": 388,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 116,
+  "file": "polyhuman_python_java.jsonl.Qwen3-14B.sp2.think.s1.20261126214613.jsonl",
+  "index": 652,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 117,
+  "file": "polyhuman_python_java.jsonl.Qwen3-14B.sp2.think.s1.20261126214613.jsonl",
+  "index": 114,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 118,
+  "file": "polyhuman_python_java.jsonl.Qwen3-14B.sp2.think.s1.20261126214613.jsonl",
+  "index": 496,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ },
+ {
+  "id": 119,
+  "file": "polyhuman_python_java.jsonl.Qwen3-14B.sp2.think.s1.20261126214613.jsonl",
+  "index": 626,
+  "prompt": "sp2",
+  "variant": "think",
+  "model": "Qwen3-14B"
+ }
+]
