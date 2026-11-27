@@ -187,6 +187,10 @@ def main():
             label = f"{m['model']}, {m['prompt']}, {'thinking' if var == 'think' else 'no thinking'}, seed {m['seed'] or '-'}"
             systems[label] = (load_preds(f, m["prompt"], var == "think", args.parser), f"literature prompt, parser {args.parser}",
                               None, Path(f).name)
+            if m["prompt"] == "exec":  # reference from the harness reports alone, without the decision generation
+                systems[f"{m['model']}, exec rule-only, seed {m['seed'] or '-'}"] = (
+                    {int(r["index"]): ("non-clone" if "-> DIFFERENT" in (r.get("harness_report") or "") else "clone") for r in map(json.loads, open(f))},
+                    "non-clone if any test input gives DIFFERENT, else clone; reference, no decision generation", None, Path(f).name)
         store[set_name] = (meta, systems)
     for a, b, name in POOLED:  # the same systems on two sets with disjoint problems, scored as one set
         if a in store and b in store:
